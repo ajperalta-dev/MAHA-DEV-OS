@@ -10,6 +10,7 @@ export const pages = [
   "Resources",
   "Finance",
   "Partners",
+  "Recurring",
   "Knowledge",
   "Intelligence",
   "Settings",

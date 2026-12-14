@@ -13,6 +13,7 @@ import {
   Layers,
   Wallet,
   Handshake,
+  Repeat2,
   BookOpen,
   BrainCircuit,
   Settings,
@@ -46,6 +47,7 @@ const icons = [
   Layers,
   Wallet,
   Handshake,
+  Repeat2,
   BookOpen,
   BrainCircuit,
   Settings,
@@ -57,6 +59,9 @@ type Props = {
   page: string;
   email: string;
   finance: boolean;
+  partners: boolean;
+  recurring: boolean;
+  knowledge: boolean;
   demo?: boolean;
   children: React.ReactNode;
 };
@@ -66,6 +71,9 @@ export default function Shell({
   page,
   email,
   finance,
+  partners,
+  recurring,
+  knowledge,
   demo,
   children,
 }: Props) {
@@ -113,7 +121,13 @@ export default function Shell({
     5: t("Organización", "Organization"),
     9: t("Gestión", "Management"),
   };
-  const visible = pages.filter((p) => finance || p !== "Finance");
+  const visible = pages.filter(
+    (p) =>
+      (finance || p !== "Finance") &&
+      (partners || p !== "Partners") &&
+      (recurring || p !== "Recurring") &&
+      (knowledge || p !== "Knowledge"),
+  );
   const results = visible.filter((p) =>
     p.toLowerCase().includes(query.trim().toLowerCase()),
   );
@@ -146,6 +160,33 @@ export default function Shell({
         })}
       </nav>
       <footer>
+        {org.roles.includes("Client") && (
+          <Link href={`/portal/client?org=${org.id}`}>
+            <ContactRound />
+            <span>Portal de cliente</span>
+          </Link>
+        )}
+        {org.roles.some((r) =>
+          [
+            "Consultant",
+            "Project Manager",
+            "Team Lead",
+            "Collaborator",
+          ].includes(r),
+        ) && (
+          <Link href={`/portal/collaborator?org=${org.id}`}>
+            <UsersRound />
+            <span>Portal colaborador</span>
+          </Link>
+        )}
+        {org.roles.some((r) =>
+          ["Sales Partner", "Account Manager"].includes(r),
+        ) && (
+          <Link href={`/portal/sales?org=${org.id}`}>
+            <Handshake />
+            <span>Portal comercial</span>
+          </Link>
+        )}
         <Link
           title="Settings"
           href={url("Settings")}

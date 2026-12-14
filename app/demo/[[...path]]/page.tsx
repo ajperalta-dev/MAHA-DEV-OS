@@ -11,7 +11,17 @@ export default async function Demo({
   if (!page) notFound();
   const org = { id: "demo", name: "MAHA DEV", roles: ["Owner"] };
   return (
-    <Shell demo org={org} orgs={[org]} page={page} email="Alex Paz" finance>
+    <Shell
+      demo
+      org={org}
+      orgs={[org]}
+      page={page}
+      email="Alex Paz"
+      finance
+      partners
+      recurring
+      knowledge
+    >
       {page === "Overview" ? <Dashboard /> : null}
     </Shell>
   );

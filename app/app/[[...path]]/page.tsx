@@ -1,4 +1,6 @@
 import { Overview } from "@/components/overview";
+import Executive from "@/components/executive";
+import Knowledge from "@/components/knowledge";
 import { workspace } from "@/lib/auth";
 import { pageFor } from "@/lib/nav";
 import { notFound } from "next/navigation";
@@ -6,18 +8,44 @@ import Shell from "@/components/shell";
 import { Table, Field, Submit, Badge } from "@/components/ui/shared";
 import { assignable } from "@/lib/roles";
 import { invite, revoke } from "@/app/actions";
+import Business, { type BusinessQuery } from "@/components/business/module";
+import { modules, type BusinessModule } from "@/lib/business/schema";
+import { z } from "zod";
+import Finance from "@/components/finance/module";
+import ProjectModule, { type ProjectQuery } from "@/components/projects/module";
+import Operations, { type OpsQuery } from "@/components/operations/module";
 const messages = {
   ok: "Invitación registrada por 24 horas. Si la cuenta ya existe, debe volver a iniciar sesión.",
   invalid: "Revisá los permisos, la configuración y los campos.",
   duplicate: "No se pudo registrar. Revisá si ya existe una invitación.",
   failed: "No se pudo completar la solicitud.",
 };
+type ExecutiveQuery = {
+  from?: string;
+  to?: string;
+  company?: string;
+  currency?: string;
+};
+type KnowledgeQuery = {
+  q?: string;
+  category?: string;
+  templates?: string;
+  doc?: string;
+  kv?: string;
+  notice?: string;
+};
 export default async function Private({
   params,
   searchParams,
 }: {
   params: Promise<{ path?: string[] }>;
-  searchParams: Promise<{ org?: string; msg?: keyof typeof messages }>;
+  searchParams: Promise<
+    BusinessQuery &
+      ProjectQuery &
+      OpsQuery &
+      ExecutiveQuery &
+      KnowledgeQuery & { msg?: keyof typeof messages; inviteEmail?: string }
+  >;
 }) {
   const query = await searchParams;
   const { db, user, org, orgs, admin, finance, owner } = await workspace(
@@ -34,7 +62,7 @@ export default async function Private({
           .eq("org_id", org.id)
       : null;
   const counts =
-    page === "Overview"
+    page === "Overview" && !admin
       ? await Promise.all(
           ["client_scopes", "project_scopes", "memberships"].map(async (t) => {
             const result = await db
@@ -52,8 +80,55 @@ export default async function Private({
       orgs={orgs}
       email={user.email!}
       finance={finance}
+      partners={org.roles.some((r) =>
+        [
+          "Owner",
+          "Administrator",
+          "Sales Partner",
+          "Account Manager",
+          "Finance Manager",
+        ].includes(r),
+      )}
+      recurring={org.roles.some((r) =>
+        [
+          "Owner",
+          "Administrator",
+          "Account Manager",
+          "Project Manager",
+          "Finance Manager",
+        ].includes(r),
+      )}
+      knowledge={org.roles.some((r) =>
+        [
+          "Owner",
+          "Administrator",
+          "Sales Partner",
+          "Account Manager",
+          "Consultant",
+          "Project Manager",
+          "Team Lead",
+          "Collaborator",
+          "Finance Manager",
+        ].includes(r),
+      )}
     >
-      {!settings && page === "Overview" ? (
+      {page === "Finance" ? (
+        <Finance org={org.id} query={query} />
+      ) : page === "Resources" ? (
+        <Operations org={org.id} query={query} />
+      ) : page === "Projects" || page === "Tasks" ? (
+        <ProjectModule
+          area={page === "Projects" ? "projects" : "tasks"}
+          org={org.id}
+          query={query}
+        />
+      ) : Object.hasOwn(modules, page) ? (
+        <Business module={page as BusinessModule} query={query} />
+      ) : page === "Knowledge" ? (
+        <Knowledge db={db} org={org} query={query} />
+      ) : !settings && page === "Overview" && admin ? (
+        <Executive db={db} org={org} query={query} />
+      ) : !settings && page === "Overview" ? (
         <Overview
           org={org}
           counts={counts}
@@ -91,6 +166,7 @@ export default async function Private({
                       label="Correo electrónico"
                       type="email"
                       name="email"
+                      defaultValue={z.email().safeParse(query.inviteEmail).data}
                     />
                     <label className="grid gap-2">
                       Rol
