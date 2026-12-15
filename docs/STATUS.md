@@ -1,28 +1,27 @@
 # Estado · 15 de diciembre de 2026
 
-## Despliegue y seguridad
+## Acceso y despliegue
 
-- Código publicado en `main`: [`e99ca62`](https://github.com/ajperalta-dev/MAHA-DEV-OS/commit/e99ca627d204bc8ef0e002d51794c77b24f4d849).
-- Producción en [maha-dev-os.vercel.app](https://maha-dev-os.vercel.app). El redepliegue posterior al ajuste de secretos quedó **Ready** (deployment `3VSPktLa1RNeYC4quH6myUMcWyYC`).
-- Supabase `teynmjtqmbrymduaqpmi`: 12 migraciones versionadas aplicadas; las 76 tablas de `public` tienen RLS y hay 208 políticas.
-- Las variables `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SECRET_KEY` están limitadas a Production. El secreto privilegiado no se habilita en Preview.
-- Auth: URL del sitio y retorno configurados; registro público y acceso anónimo desactivados; confirmación de correo activa. La pantalla de login responde y `/app` redirige a login sin sesión.
-- Security Advisor remoto: cero errores y dos avisos revisados en `fin_convert` y `portal_summary`, funciones SECURITY DEFINER que validan ámbito y permiso antes de operar o devolver datos acotados.
+- La portada pública está en `/`, el acceso en `/login` y la demostración en `/demo`. El login explica que las cuentas se habilitan por invitación; el registro público continúa desactivado porque MAHA DEV OS es un espacio interno.
+- Cuenta inicial Owner creada, confirmada y vinculada a la organización **MAHA DEV**. Se verificó inicio de sesión real y acceso al dashboard con rol Owner.
+- Código en `main`: [commit `e4cb9be`](https://github.com/ajperalta-dev/MAHA-DEV-OS/commit/e4cb9be5e12743116f47c7e1c907c20c7ec67d98). Vercel publica la versión con landing como **Ready** en [maha-dev-os.vercel.app](https://maha-dev-os.vercel.app).
+- Variables de Supabase limitadas a Production. Supabase `teynmjtqmbrymduaqpmi`: 12 migraciones aplicadas; 76 tablas públicas con RLS y 208 políticas. Security Advisor: cero errores y dos avisos revisados para funciones acotadas `fin_convert` y `portal_summary`.
+- Confirmación de correo activa y SMTP propio sin configurar. Las invitaciones y recuperación por correo requieren validar entrega SMTP. La plantilla de invitación puede usarse para dar acceso a más miembros.
 
 ## Fases implementadas
 
-1. **Foundation:** shell responsive, preferencias, Auth SSR, rutas privadas y modelo de organizaciones, membresías, roles y permisos.
-2. **Business Development:** People, Teams, CRM, Sales y catálogo de servicios/productos con validación y persistencia.
-3. **Project Management:** discovery, propuestas versionadas, conversión idempotente a proyectos, fases, hitos y tareas.
-4. **Operations & Delivery:** capacidad, asignaciones, ausencias, timesheets con snapshots de tarifa, entregables, QA y aceptación.
-5. **Financial Management:** presupuestos, facturas, cobros, obligaciones, conversiones explícitas, remuneraciones, comisiones y rentabilidad.
-6. **Partner Ecosystem:** socios, acuerdos, contratos recurrentes, previsiones idempotentes, tickets y portales con alcance limitado.
-7. **Executive Management:** agregados ejecutivos, alertas y drill-down; Knowledge privada con permisos, búsqueda, versiones y plantillas.
+1. **Foundation:** shell responsive, preferencias, Auth SSR, sesiones y rutas protegidas; organizaciones, membresías, roles y permisos.
+2. **Business Development:** People, Teams, CRM, Sales y catálogo.
+3. **Project Management:** discovery, propuestas versionadas, Projects y Tasks.
+4. **Operations & Delivery:** planificación, tiempos, aprobaciones, QA y entregables.
+5. **Financial Management:** presupuestos, facturas, cobros, obligaciones, comisiones y rentabilidad.
+6. **Partner Ecosystem:** partners, recurrencia, tickets y portales con alcance limitado.
+7. **Executive Management:** métricas ejecutivas, Knowledge privada y guía de despliegue/recuperación en `docs/DEPLOYMENT.md`.
 
 ## Verificación y pendientes
 
-- Pasaron `npm run build`, `npm run check`, siete suites PostgreSQL y Prettier en los archivos modificados.
-- Vercel muestra el deployment listo con dos advertencias de build; falta revisar su detalle. ESLint y `npm audit` no pudieron ejecutarse por falta de acceso al registry npm. El E2E local quedó bloqueado porque Docker devuelve `Access is denied`.
-- No se completó un flujo autenticado real de invitación/recuperación contra producción. El SMTP propio no está configurado, así que la entrega de correos no está validada.
-- El registro público está apagado; queda crear/invitar y validar la cuenta Owner inicial antes de incorporar usuarios. La app no se presenta como contabilidad fiscal homologada.
-- No se ejecutaron pagos reales ni se conectaron bancos. Las copias de seguridad y recuperación están documentadas en `docs/DEPLOYMENT.md`; falta probar una restauración operativa.
+- Pasaron `npm run build`, `npm run check`, siete suites PostgreSQL y Prettier. En navegador se verificaron `/`, login Owner, dashboard, redirección de `/app` sin sesión y la demo.
+- Vercel muestra el deployment listo con dos advertencias de build; revisar su detalle. ESLint y `npm audit` no pudieron ejecutarse por falta de acceso al registry npm. El E2E local permanece bloqueado porque Docker devuelve `Access is denied`.
+- Falta validar entrega real de invitaciones y recuperación después de configurar SMTP, revisar las advertencias de Vercel y probar una restauración operativa de backups.
+- No se ejecutaron pagos reales ni se integraron bancos. El módulo financiero no se presenta como contabilidad fiscal homologada.
+
