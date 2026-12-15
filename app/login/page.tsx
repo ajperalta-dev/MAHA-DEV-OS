@@ -46,9 +46,21 @@ export default async function Login({
             )}
             <Submit>{reset ? "Enviar enlace" : "Ingresar"}</Submit>
           </form>
-          <Link href={reset ? "/login" : "/login?reset=1"}>
-            {reset ? "Volver" : "Olvidé mi contraseña"}
-          </Link>
+          <div className="grid gap-3 text-sm">
+            <Link href={reset ? "/login" : "/login?reset=1"}>
+              {reset ? "Volver a iniciar sesión" : "Olvidé mi contraseña"}
+            </Link>
+            {!reset && (
+              <p className="text-xs leading-5">
+                El acceso es privado y se habilita por invitación del Owner o
+                Administrador de tu organización. Si todavía no tienes una
+                cuenta, solicita una invitación a tu responsable.
+              </p>
+            )}
+            <Link href="/" className="text-xs text-[var(--muted)]">
+              Volver a MAHA DEV OS
+            </Link>
+          </div>
           {msg === "membership" && (
             <form action={logout}>
               <button>Cerrar sesión</button>
@@ -60,3 +72,4 @@ export default async function Login({
     </AuthCard>
   );
 }
+
