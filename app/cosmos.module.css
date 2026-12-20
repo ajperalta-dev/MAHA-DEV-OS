@@ -38,7 +38,7 @@
   object-fit: contain;
   transform: translate(-50%, -50%);
   filter: saturate(.85) brightness(.83);
-  mask-image: radial-gradient(ellipse 54% 66% at 50% 48%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 92% at 50% 48%, #000 54%, transparent 100%);
   animation: mountain 28s ease-in-out infinite alternate;
 }
 .light, .mist, .grain {
@@ -80,3 +80,4 @@
 @keyframes orbit {to {filter:hue-rotate(70deg);transform:translate(-50%,-50%) rotate(347deg)}}
 @media(max-width:1023px) {.scene {max-width:440px;margin:-2rem auto 0}}
 @media(prefers-reduced-motion:reduce) {.wallpaper,.light,.mist,.scene::before,.scene::after {animation:none}}
+
