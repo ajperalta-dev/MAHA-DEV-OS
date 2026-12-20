@@ -25,3 +25,6 @@
 - Falta validar entrega real de invitaciones y recuperación después de configurar SMTP, revisar las advertencias de Vercel y probar una restauración operativa de backups.
 - No se ejecutaron pagos reales ni se integraron bancos. El módulo financiero no se presenta como contabilidad fiscal homologada.
 
+
+## Portada cósmica
+- Escena original con pausa y preferencia de movimiento reducido en /. Se conservan los enlaces de acceso y demo.

@@ -1,0 +1,36 @@
+.landing header, .landing footer, .landing nav, .landing nav a,
+.landing footer > a, .landing h1, .landing h2, .landing p {
+  all: revert-layer;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse at 50% 58%, #3152a988, transparent 68%);
+}
+.stars, .plane, .figure {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.stars {
+  mask-image: radial-gradient(black 30%,transparent 71%);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.plane {
+  transform: translateY(13%) rotate(-9deg) scale(1.36,.48);
+}
+.plane canvas {
+  width: 100%;
+  animation: orbit 60s linear infinite;
+}
+.figure { animation: breathe 7s ease-in-out infinite alternate; }
+.scene[data-paused="true"] * { animation-play-state: paused; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes drift { from { transform: scale(1.25); } to { transform: scale(1.55) rotate(7deg); } }
+@keyframes breathe { to { transform: translateY(-1.6%); } }
+@media(max-width:1023px) {
+  .scene { max-width: 500px; margin: -3rem auto 0; }
+}
