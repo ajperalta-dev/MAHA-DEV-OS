@@ -1,5 +1,3 @@
-import { Cosmos } from "./cosmos";
-import styles from "./cosmos.module.css";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,6 +8,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Brand } from "@/components/ui/shared";
+import { Opening } from "./opening";
+import styles from "./landing.module.css";
 
 const steps = [
   "Oportunidad",
@@ -43,10 +43,10 @@ const capabilities = [
 
 export default function Home() {
   return (
-    <main className={styles.landing + " min-h-screen overflow-hidden bg-[#080a0e] text-white"}>
+    <Opening>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_at_72%_30%,rgba(25,95,255,0.19),transparent_38%),linear-gradient(180deg,#0b0e14_0%,#080a0e_90%)]" />
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
-        <header className="flex h-[78px] items-center justify-between border-b border-white/10">
+        <header className={styles.header + " flex h-[78px] items-center justify-between border-b border-white/10"}>
           <Link
             href="/"
             aria-label="MAHA DEV OS, inicio"
@@ -56,7 +56,7 @@ export default function Home() {
           </Link>
           <nav
             aria-label="Navegación principal"
-            className="hidden items-center gap-8 text-sm text-white/60 md:flex"
+            className={styles.nav + " hidden items-center gap-8 text-sm text-white/60 md:flex"}
           >
             <a className="transition hover:text-white" href="#plataforma">
               Plataforma
@@ -86,9 +86,19 @@ export default function Home() {
 
         <section
           id="plataforma"
-          className="grid min-h-[620px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24"
+          className={styles.hero + " grid min-h-[620px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24"}
         >
-          <div className="max-w-[680px]">
+          <picture className={styles.heroMedia} aria-hidden="true">
+            <source srcSet="/hero.webp" type="image/webp" />
+            <img src="/hero.jpg" alt="" fetchPriority="high" />
+          </picture>
+          <div className={styles.heroShade} aria-hidden="true" />
+          <svg className={styles.birds} viewBox="0 0 360 100" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+              <path d="M12 35q9-10 18 0q9-10 18 0M98 58q7-8 14 0q7-8 14 0M194 29q8-9 16 0q8-9 16 0M282 52q7-8 14 0q7-8 14 0" />
+            </g>
+          </svg>
+          <div className={styles.heroCopy + " max-w-[680px]"}>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#376fff]/35 bg-[#1458ff]/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.17em] text-[#a9c2ff]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#5285ff] shadow-[0_0_12px_#5285ff]" />
               El sistema operativo de MAHA DEV
@@ -124,10 +134,9 @@ export default function Home() {
             </p>
           </div>
 
-          <Cosmos />
         </section>
 
-        <section id="flujo" className="border-y border-white/10 py-8">
+        <section id="flujo" data-reveal className={styles.process + " border-y border-white/10 py-8"}>
           <div className="mb-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.17em] text-white/35">
             <span className="h-px w-5 bg-[#4d7eff]" /> Un flujo, de principio a
             fin
@@ -148,7 +157,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="capacidades" className="py-20 sm:py-24">
+        <section id="capacidades" data-reveal className={styles.capabilities + " py-20 sm:py-24"}>
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#7da0ff]">
@@ -167,7 +176,7 @@ export default function Home() {
             {capabilities.map(({ icon: Icon, title, copy, number }) => (
               <article
                 key={number}
-                className="group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-[#416fff]/45 hover:bg-white/[0.04] sm:p-7"
+                className={styles.card + " group rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition hover:border-[#416fff]/45 hover:bg-white/[0.04] sm:p-7"}
               >
                 <div className="flex items-center justify-between">
                   <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#3169ff]/25 bg-[#1458ff]/10 text-[#81a5ff]">
@@ -184,7 +193,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mb-14 flex flex-col gap-5 rounded-2xl border border-white/10 bg-[linear-gradient(110deg,rgba(28,62,130,0.24),rgba(255,255,255,0.025)_62%)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <section data-reveal className={styles.invite + " mb-14 flex flex-col gap-5 rounded-2xl border border-white/10 bg-[linear-gradient(110deg,rgba(28,62,130,0.24),rgba(255,255,255,0.025)_62%)] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"}>
           <div>
             <p className="text-sm font-medium">¿Ya formas parte de MAHA DEV?</p>
             <p className="mt-1 text-sm text-white/45">
@@ -199,7 +208,7 @@ export default function Home() {
           </Link>
         </section>
 
-        <footer className="flex flex-col gap-3 border-t border-white/10 py-6 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <footer data-reveal className={styles.footer + " flex flex-col gap-3 border-t border-white/10 py-6 text-[11px] text-white/35 sm:flex-row sm:items-center sm:justify-between"}>
           <Brand />
           <span>Estrategia · Tecnología · Resultados</span>
           <Link className="transition hover:text-white/70" href="/login">
@@ -207,7 +216,7 @@ export default function Home() {
           </Link>
         </footer>
       </div>
-    </main>
+    </Opening>
   );
 }
 

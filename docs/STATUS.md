@@ -28,3 +28,6 @@
 
 ## Portada cósmica
 - Escena original con pausa y preferencia de movimiento reducido en /. Se conservan los enlaces de acceso y demo.
+
+## Rediseño cinematográfico de portada
+- Conserva la navegación, textos, CTAs, secciones, login y demo. Wallpaper JPG fuente en src/assets/hero.jpg, WebP precargado con fallback JPG en la portada. Apertura de ocho segundos por sesión, salto, pausa y respeta movimiento reducido. Build y typecheck verificados.
