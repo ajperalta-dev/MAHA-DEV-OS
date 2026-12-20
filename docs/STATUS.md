@@ -31,3 +31,5 @@
 
 ## Rediseño cinematográfico de portada
 - Conserva la navegación, textos, CTAs, secciones, login y demo. Wallpaper JPG fuente en src/assets/hero.jpg, WebP precargado con fallback JPG en la portada. Apertura de ocho segundos por sesión, salto, pausa y respeta movimiento reducido. Build y typecheck verificados.
+
+- Portada con escena fija a toda pantalla, encuadres móvil y panorámico, apertura por sesión y sendero de flujo vinculado al scroll.

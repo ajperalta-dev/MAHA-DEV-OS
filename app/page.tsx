@@ -44,8 +44,9 @@ const capabilities = [
 export default function Home() {
   return (
     <Opening>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_at_72%_30%,rgba(25,95,255,0.19),transparent_38%),linear-gradient(180deg,#0b0e14_0%,#080a0e_90%)]" />
-      <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
+      <link rel="preload" as="image" type="image/webp" href="/mountain-wide.webp" media="(min-aspect-ratio: 1/1)" />
+      <link rel="preload" as="image" type="image/webp" href="/hero.webp" media="(max-aspect-ratio: 0.99999/1)" />
+      <div className={styles.content + " relative mx-auto max-w-[1240px] px-5 sm:px-8"}>
         <header className={styles.header + " flex h-[78px] items-center justify-between border-b border-white/10"}>
           <Link
             href="/"
@@ -88,16 +89,6 @@ export default function Home() {
           id="plataforma"
           className={styles.hero + " grid min-h-[620px] items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24"}
         >
-          <picture className={styles.heroMedia} aria-hidden="true">
-            <source srcSet="/hero.webp" type="image/webp" />
-            <img src="/hero.jpg" alt="" fetchPriority="high" />
-          </picture>
-          <div className={styles.heroShade} aria-hidden="true" />
-          <svg className={styles.birds} viewBox="0 0 360 100" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M12 35q9-10 18 0q9-10 18 0M98 58q7-8 14 0q7-8 14 0M194 29q8-9 16 0q8-9 16 0M282 52q7-8 14 0q7-8 14 0" />
-            </g>
-          </svg>
           <div className={styles.heroCopy + " max-w-[680px]"}>
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#376fff]/35 bg-[#1458ff]/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.17em] text-[#a9c2ff]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#5285ff] shadow-[0_0_12px_#5285ff]" />
@@ -219,4 +210,6 @@ export default function Home() {
     </Opening>
   );
 }
+
+
 

@@ -16,16 +16,8 @@ export default async function Layout({
       lang={jar.get("locale")?.value === "en" ? "en" : "es"}
       data-theme={jar.get("theme")?.value === "dark" ? "dark" : "light"}
     >
-      <body>
-        <link
-          rel="preload"
-          as="image"
-          href="/hero.webp"
-          type="image/webp"
-          fetchPriority="high"
-        />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
+
