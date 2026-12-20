@@ -28,6 +28,3 @@
 
 ## Portada cósmica
 - Escena original con pausa y preferencia de movimiento reducido en /. Se conservan los enlaces de acceso y demo.
-
-## Portada cinematográfica
-- Landing de cinco secciones con wallpaper WebP, niebla, pájaros, parallax, pausa y movimiento reducido. CTA a login y demo. React/CSS sobre Next.js existente. Lighthouse pendiente de medición.
