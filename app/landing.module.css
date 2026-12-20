@@ -77,4 +77,11 @@
 @media(min-width:768px){.heroMedia img{height:100%}.hero{padding-top:140px!important}.hero>div:nth-of-type(3){align-self:center}}
 @media(max-width:767px){.hero{min-height:100svh!important;padding:132px 22px 90px!important;grid-template-columns:1fr!important;gap:30px!important}.heroMedia img{width:100%;height:100%;object-fit:cover;object-position:center center}.heroMedia::before{display:none}.heroShade{background:linear-gradient(#0d0f1240,#0d0f1208 30%,#0d0f124d 62%,#0d0f12 100%)}.heroCopy{max-width:none}.hero h1{font-size:clamp(48px,12vw,68px)!important}.hero p{max-width:36ch}.birds{top:26%;width:42vw}.header{height:66px!important}.header nav{display:none!important}.header>div{gap:5px!important}.header a[href="/demo"]{display:none!important}.process{padding:24px 22px!important}.capabilities{padding:64px 22px!important}.invite{margin-inline:22px!important}.footer{padding-inline:22px!important}}
 @media(prefers-reduced-motion:reduce){.heroMedia img,.heroMedia::before,.hero::before,.hero::after,.birds,.header,.hero,.landing[data-opening="true"] *{animation:none!important;transition:none!important}.landing[data-opening="true"] .heroMedia img{filter:brightness(.78) saturate(.77);transform:translateX(-50%) scale(1)}.skipIntro{display:none}}
+/* Keep the original hero copy legible above the fold on wide screens. */
+.hero{grid-template-columns:minmax(0,1fr)!important}
+.heroCopy{width:min(100%,760px);max-width:760px}
+.hero h1{font-size:clamp(48px,5.3vw,76px)!important;max-width:760px!important}
+.header a[href="/login"]{background:var(--accent)!important;color:var(--ink)!important}
+.header a[href="/login"]:hover{background:var(--gold)!important}
+@media(max-width:767px){.heroCopy{width:100%}.hero h1{font-size:clamp(48px,12vw,68px)!important}}
 
