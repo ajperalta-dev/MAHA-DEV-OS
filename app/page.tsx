@@ -1,3 +1,5 @@
+import { Cosmos } from "./cosmos";
+import styles from "./cosmos.module.css";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -41,7 +43,7 @@ const capabilities = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080a0e] text-white">
+    <main className={styles.landing + " min-h-screen overflow-hidden bg-[#080a0e] text-white"}>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_at_72%_30%,rgba(25,95,255,0.19),transparent_38%),linear-gradient(180deg,#0b0e14_0%,#080a0e_90%)]" />
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
         <header className="flex h-[78px] items-center justify-between border-b border-white/10">
@@ -122,79 +124,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[500px] lg:ml-auto">
-            <div className="absolute -inset-12 rounded-full bg-[#155cff]/10 blur-3xl" />
-            <div className="relative rounded-[22px] border border-white/10 bg-[#10141c]/90 p-5 shadow-[0_32px_100px_rgba(0,0,0,0.45)] backdrop-blur sm:p-7">
-              <div className="flex items-start justify-between border-b border-white/10 pb-5">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
-                    Vista de dirección
-                  </p>
-                  <h2 className="mt-2 text-lg font-medium tracking-tight">
-                    Transformación conectada
-                  </h2>
-                </div>
-                <span className="rounded-full border border-[#3068ff]/30 bg-[#1458ff]/10 px-2.5 py-1 text-[10px] font-medium text-[#9db8ff]">
-                  MAHA DEV OS
-                </span>
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-                  <div className="flex items-center gap-2 text-xs text-white/45">
-                    <BriefcaseBusiness size={14} /> Desarrollo comercial
-                  </div>
-                  <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full w-[68%] rounded-full bg-[#3974ff]" />
-                  </div>
-                  <p className="mt-2 text-[10px] text-white/35">
-                    CRM · Propuestas · Partners
-                  </p>
-                </div>
-                <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-                  <div className="flex items-center gap-2 text-xs text-white/45">
-                    <Layers3 size={14} /> Delivery
-                  </div>
-                  <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full w-[82%] rounded-full bg-[#6f9aff]" />
-                  </div>
-                  <p className="mt-2 text-[10px] text-white/35">
-                    Proyectos · Tareas · Calidad
-                  </p>
-                </div>
-              </div>
-              <div className="mt-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-                <div className="flex items-center justify-between text-xs text-white/45">
-                  <span className="flex items-center gap-2">
-                    <ChartNoAxesCombined size={14} /> Visión ejecutiva
-                  </span>
-                  <span>Operación integral</span>
-                </div>
-                <div className="mt-5 flex h-[92px] items-end gap-2 border-b border-white/10 px-1">
-                  {[34, 47, 41, 62, 57, 72, 66, 88, 78, 96, 84, 100].map(
-                    (height, index) => (
-                      <div
-                        key={index}
-                        className="flex-1 rounded-t-[3px] bg-gradient-to-t from-[#1b55e8]/35 to-[#5790ff]"
-                        style={{
-                          height: `${height}%`,
-                          opacity: 0.48 + index * 0.045,
-                        }}
-                      />
-                    ),
-                  )}
-                </div>
-                <div className="mt-2 flex justify-between text-[9px] text-white/30">
-                  <span>Pipeline</span>
-                  <span>Capacidad</span>
-                  <span>Rentabilidad</span>
-                </div>
-              </div>
-              <div className="mt-4 flex items-center gap-2 text-[10px] text-white/35">
-                <ShieldCheck size={13} className="text-[#73a0ff]" /> Datos y
-                permisos organizados en un espacio seguro.
-              </div>
-            </div>
-          </div>
+          <Cosmos />
         </section>
 
         <section id="flujo" className="border-y border-white/10 py-8">
